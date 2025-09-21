@@ -101,9 +101,13 @@ export async function defineCustomAlertRulesAction(prevState: any, formData: For
       data: result,
     };
   } catch (error) {
+    let message = 'Failed to define rule.';
+    if (error instanceof Error) {
+      message = error.message;
+    }
     return {
       type: 'error',
-      message: 'Failed to define rule.',
+      message,
     };
   }
 }

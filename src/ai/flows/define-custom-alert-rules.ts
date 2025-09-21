@@ -25,11 +25,10 @@ const DefineCustomAlertRulesInputSchema = z.object({
 export type DefineCustomAlertRulesInput = z.infer<typeof DefineCustomAlertRulesInputSchema>;
 
 const DefineCustomAlertRulesOutputSchema = z.object({
-  structuredRule: z
-    .string()
-    .describe(
-      'A structured representation of the alert rule in JSON format, including objects, activities, and zones (e.g., { \'object\': \'person\', \'activity\': \'near\', \'zone\': \'restricted area\', \'time\': \'night\' }).'
-    ),
+  object: z.string().optional().describe('The object to detect.'),
+  activity: z.string().optional().describe('The activity to monitor.'),
+  zone: z.string().optional().describe('The zone to monitor.'),
+  time: z.string().optional().describe('The time of day to monitor.'),
 });
 export type DefineCustomAlertRulesOutput = z.infer<typeof DefineCustomAlertRulesOutputSchema>;
 
@@ -45,13 +44,11 @@ const prompt = ai.definePrompt({
   output: {schema: DefineCustomAlertRulesOutputSchema},
   prompt: `You are a security system configuration expert. You will translate natural language alert rules into a structured JSON format.
 
-Translate the following rule description into a JSON object with \"object\", \"activity\", \"zone\", and \"time\" fields where appropriate. If a field is not mentioned, omit it from the JSON. Ensure the JSON is valid and parsable.
+Translate the following rule description into a JSON object with "object", "activity", "zone", and "time" fields where appropriate. If a field is not mentioned, omit it from the JSON.
 
 Rule Description: {{{ruleDescription}}}
 
-Example Output: { \"object\": \"person\", \"activity\": \"near\", \"zone\": \"restricted area\", \"time\": \"night\" }
-
-JSON:`,
+Example Output: { "object": "person", "activity": "near", "zone": "restricted area", "time": "night" }`,
 });
 
 const defineCustomAlertRulesFlow = ai.defineFlow(

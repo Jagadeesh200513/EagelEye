@@ -38,6 +38,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
+import type { DefineCustomAlertRulesOutput } from '@/ai/flows/define-custom-alert-rules';
 
 const heatmapFormSchema = z.object({
   areaOfInterest: z.string().min(3, 'Please describe an area of interest.'),
@@ -47,13 +48,6 @@ const ruleFormSchema = z.object({
   ruleDescription: z.string().min(10, 'Please provide a more detailed rule.'),
 });
 
-type StructuredRule = {
-  object?: string;
-  activity?: string;
-  zone?: string;
-  time?: string;
-};
-
 export function DashboardClient() {
   const { toast } = useToast();
   const [videoObjectUrl, setVideoObjectUrl] = useState<string | null>(null);
@@ -61,7 +55,7 @@ export function DashboardClient() {
   
   const [insights, setInsights] = useState<string | null>(null);
   const [heatmapUrl, setHeatmapUrl] = useState<string | null>(null);
-  const [rules, setRules] = useState<StructuredRule[]>([]);
+  const [rules, setRules] = useState<DefineCustomAlertRulesOutput[]>([]);
 
   const [isInsightsPending, startInsightsTransition] = useTransition();
   const [isHeatmapPending, startHeatmapTransition] = useTransition();
@@ -142,13 +136,13 @@ export function DashboardClient() {
       if (result.type === 'error') {
         toast({ variant: 'destructive', title: 'Rule Definition Failed', description: result.message });
       } else {
-        try {
-          const newRule = JSON.parse(result.data?.structuredRule ?? '{}');
+        const newRule = result.data;
+        if (newRule && (newRule.object || newRule.activity || newRule.zone || newRule.time)) {
           setRules(prev => [...prev, newRule]);
           toast({ title: 'Success', description: 'New custom rule added.' });
           ruleForm.reset();
-        } catch (e) {
-          toast({ variant: 'destructive', title: 'Rule Parsing Failed', description: 'The AI returned an invalid rule format.' });
+        } else {
+          toast({ variant: 'destructive', title: 'Rule Creation Failed', description: 'The AI could not create a valid rule from your description.' });
         }
       }
     });
