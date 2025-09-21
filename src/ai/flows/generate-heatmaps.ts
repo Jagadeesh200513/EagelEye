@@ -37,18 +37,6 @@ export async function generateHeatmap(input: GenerateHeatmapInput): Promise<Gene
   return generateHeatmapFlow(input);
 }
 
-const generateHeatmapPrompt = ai.definePrompt({
-  name: 'generateHeatmapPrompt',
-  input: {schema: GenerateHeatmapInputSchema},
-  output: {schema: GenerateHeatmapOutputSchema},
-  prompt: `You are an AI that generates heatmaps from video data. Use the video data and the area of interest provided to generate a heatmap that visualizes areas of high activity or object density.
-
-Area of Interest: {{{areaOfInterest}}}
-Video: {{media url=videoDataUri}}
-
-Output the heatmap as a data URI in Base64 encoding.`, // Corrected template syntax
-});
-
 const generateHeatmapFlow = ai.defineFlow(
   {
     name: 'generateHeatmapFlow',
@@ -60,7 +48,7 @@ const generateHeatmapFlow = ai.defineFlow(
     try {
       const { media } = await ai.generate({
         model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: `Generate a heatmap based on the following description of the area of interest: ${input.areaOfInterest}. Consider the video data provided.`, //Incorporating area of interest and video data into the prompt
+        prompt: `Generate a heatmap visualizing areas of high activity for "${input.areaOfInterest}". The style should be a thermal vision overlay on a generic surveillance camera view.`,
       });
       if (media?.url) {
           return { heatmapDataUri: media.url };
@@ -68,8 +56,8 @@ const generateHeatmapFlow = ai.defineFlow(
     } catch (error) {
       console.error("Error generating heatmap image: ", error);
     }
-    // Fallback mechanism
-    const {output} = await generateHeatmapPrompt(input);
-    return output!;
+    
+    // Fallback to a placeholder if image generation fails
+    return { heatmapDataUri: '' };
   }
 );
