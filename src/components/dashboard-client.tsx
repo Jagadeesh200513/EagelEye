@@ -36,7 +36,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { placeholderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import type { DefineCustomAlertRulesOutput } from '@/ai/flows/define-custom-alert-rules';
 
@@ -149,7 +149,7 @@ export function DashboardClient() {
     });
   };
 
-  const heatmapPlaceholder = PlaceHolderImages.find(p => p.id === 'heatmap-placeholder');
+  const heatmapPlaceholder = placeholderImages.find(p => p.id === 'heatmap-placeholder');
 
   return (
     <>

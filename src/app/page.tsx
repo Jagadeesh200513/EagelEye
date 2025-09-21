@@ -35,10 +35,10 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { DashboardClient } from '@/components/dashboard-client';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
+  const userAvatar = placeholderImages.find(p => p.id === 'user-avatar');
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
