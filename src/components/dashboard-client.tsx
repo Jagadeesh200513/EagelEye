@@ -99,6 +99,7 @@ export function DashboardClient() {
       const formData = new FormData();
       formData.append('videoDataUri', videoDataUrl);
       formData.append('userRules', JSON.stringify(rules));
+      formData.append('pastActivities', insights ?? '');
       const result = await generateActivityInsightsAction(null, formData);
       if (result.type === 'error') {
         toast({ variant: 'destructive', title: 'Insight Generation Failed', description: result.message });

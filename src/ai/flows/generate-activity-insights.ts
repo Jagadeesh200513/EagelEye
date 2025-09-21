@@ -22,6 +22,7 @@ const GenerateActivityInsightsInputSchema = z.object({
     .describe("User defined rules for triggering alerts based on combinations of objects, activities and zones."),
   pastActivities: z
     .string()
+    .optional()
     .describe("Summary of past activities and events that the system has observed."),
 });
 export type GenerateActivityInsightsInput = z.infer<typeof GenerateActivityInsightsInputSchema>;
@@ -47,7 +48,7 @@ const activityInsightsPrompt = ai.definePrompt({
 
   Video Data: {{media url=videoDataUri}}
   User-Defined Rules: {{{userRules}}}
-  Past Activities: {{{pastActivities}}}
+  {{#if pastActivities}}Past Activities: {{{pastActivities}}}{{/if}}
 
   Provide a concise summary of the recognized activities, potential threats, and any triggered alerts.
   Ensure the summary is easily understandable by a human security analyst.

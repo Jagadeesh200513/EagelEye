@@ -8,6 +8,7 @@ import { defineCustomAlertRules } from '@/ai/flows/define-custom-alert-rules';
 const insightSchema = z.object({
   videoDataUri: z.string().min(1, 'Video data is required.'),
   userRules: z.string(),
+  pastActivities: z.string().optional(),
 });
 
 export async function generateActivityInsightsAction(prevState: any, formData: FormData) {
@@ -15,6 +16,7 @@ export async function generateActivityInsightsAction(prevState: any, formData: F
     const validatedFields = insightSchema.safeParse({
       videoDataUri: formData.get('videoDataUri'),
       userRules: formData.get('userRules'),
+      pastActivities: formData.get('pastActivities') || '',
     });
 
     if (!validatedFields.success) {
